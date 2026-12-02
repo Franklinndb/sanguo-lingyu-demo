@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三国 · 领域 — 回合制领域对战 Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 开始界面 -->
+  <section id="startScreen" class="start-screen">
+    <div class="start-bg" id="startBg"></div>
+    <div class="start-mask"></div>
+    <div class="start-content">
+      <header class="brand">
+        <p class="brand-kicker">回合制 · 技能 · 领域对抗</p>
+        <h1 class="brand-title">三国<em>·</em>领域</h1>
+        <p class="brand-sub">四个技能，改写整片战场</p>
+      </header>
+
+      <div class="section-label"><span></span>选择出战武将<span></span></div>
+      <div id="heroGrid" class="hero-grid"></div>
+
+      <div class="start-actions">
+        <button id="btnStart" class="btn btn-gold">展 开 领 域</button>
+        <button id="btnAuto" class="btn btn-ghost">自动演示</button>
+      </div>
+      <p class="start-hint">点击武将选择 · 战斗中按 1-4 释放技能 · 自动演示适合直接录屏</p>
+    </div>
+  </section>
+
+  <!-- 战斗界面 -->
+  <section id="battleScreen" class="battle-screen hidden" data-domain="">
+    <div class="bg-layer" id="bgLayer"></div>
+    <div class="domain-wash"></div>
+    <div class="vignette"></div>
+    <canvas id="fxCanvas"></canvas>
+
+    <div class="top-bar">
+      <div id="enemyHud" class="hud enemy-hud"></div>
+      <div class="top-right">
+        <div class="round-badge" id="roundBadge">第 1 回合</div>
+        <div class="top-btns">
+          <button id="btnAutoToggle" class="mini-btn">自动</button>
+          <button id="btnMute" class="mini-btn">音效</button>
+          <button id="btnRestart" class="mini-btn">重开</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="domain-banner" id="domainBanner"></div>
+
+    <aside class="log-panel">
+      <div class="log-head">战 报</div>
+      <div class="log-list" id="logList"></div>
+    </aside>
+
+    <div class="fighter fighter-enemy" id="enemyFighter">
+      <div class="fighter-aura"></div>
+      <div class="scroll-frame">
+        <img id="enemyArt" alt="" />
+        <span class="fighter-fallback" id="enemyFallback"></span>
+      </div>
+      <div class="fighter-name" id="enemyName"></div>
+    </div>
+
+    <div class="fighter fighter-player" id="playerFighter">
+      <div class="fighter-aura"></div>
+      <div class="scroll-frame">
+        <img id="playerArt" alt="" />
+        <span class="fighter-fallback" id="playerFallback"></span>
+      </div>
+      <div class="fighter-name" id="playerName"></div>
+    </div>
+
+    <div class="bottom-bar">
+      <div id="playerHud" class="hud player-hud"></div>
+      <div class="skill-info" id="skillInfo">
+        <b>选择技能</b>
+        <p>点击下方技能释放。灵力攒满 100 后，可展开领域改写战场。</p>
+      </div>
+      <div class="skill-bar" id="skillBar"></div>
+    </div>
+
+    <div class="overlay-layer" id="overlayLayer"></div>
+    <div class="float-layer" id="floatLayer"></div>
+    <div class="toast-layer" id="toastLayer"></div>
+  </section>
+
+  <script src="js/data.js"></script>
+  <script src="js/sfx.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

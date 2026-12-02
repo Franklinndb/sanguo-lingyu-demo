@@ -1,0 +1,13 @@
+# Trae 本地分享缓存，不纳入版本管理
+.trae-html-share-packages/
+.trae/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 日志
+*.log
